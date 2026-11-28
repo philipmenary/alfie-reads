@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EFF6FF" />
+  <title>Alfie Reads! — Fun Reading Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen celebration confetti layer -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📖</span>
+        <h1 class="brand-title">Alfie Reads!</h1>
+      </div>
+
+      <div class="top-actions">
+        <div
+          id="star-badge"
+          class="star-badge"
+          role="status"
+          aria-live="polite"
+          aria-label="0 stars earned this session"
+        >
+          <span class="star-icon" aria-hidden="true">⭐</span>
+          <span id="star-count" class="star-count">0</span>
+        </div>
+
+        <button
+          id="tips-btn"
+          type="button"
+          class="icon-btn"
+          aria-label="Parent tips and help"
+          title="Parent Tips"
+        >
+          <span aria-hidden="true">?</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Browser Compatibility / Mic Permission Banner -->
+    <section
+      id="alert-banner"
+      class="alert-banner"
+      role="alert"
+      hidden
+    >
+      <div class="alert-banner-icon" aria-hidden="true">💡</div>
+      <div class="alert-banner-body">
+        <strong id="alert-title" class="alert-title">Voice Check</strong>
+        <p id="alert-message" class="alert-message"></p>
+      </div>
+      <button
+        id="alert-dismiss"
+        type="button"
+        class="alert-dismiss"
+        aria-label="Dismiss message"
+      >
+        ✕
+      </button>
+    </section>
+
+    <!-- Main Reading Stage -->
+    <main class="reading-stage">
+      <article id="sentence-card" class="sentence-card" aria-label="Reading sentence">
+        <div class="card-top-row">
+          <div id="emoji-stage" class="emoji-stage" aria-hidden="true">🐱</div>
+          <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+        </div>
+
+        <div
+          id="sentence-words"
+          class="sentence-words"
+          role="group"
+          aria-label="Tap any word to hear it out loud"
+        ></div>
+
+        <div class="status-panel">
+          <div id="wave-bars" class="wave-bars" aria-hidden="true" hidden>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p id="status-text" class="status-text" aria-live="polite">
+            Tap any word to hear it, or press Read Out Loud!
+          </p>
+          <p id="heard-preview" class="heard-preview" hidden></p>
+        </div>
+      </article>
+    </main>
+
+    <!-- Thumb-Friendly Bottom Controls -->
+    <footer class="controls-dock">
+      <button
+        id="mic-btn"
+        type="button"
+        class="btn btn-primary btn-hero"
+        aria-pressed="false"
+      >
+        <span id="mic-btn-icon" class="btn-icon" aria-hidden="true">🎤</span>
+        <span id="mic-btn-label" class="btn-label">Read Out Loud</span>
+      </button>
+
+      <!-- Fallback celebration button shown only when SpeechRecognition is unavailable/blocked -->
+      <button
+        id="manual-star-btn"
+        type="button"
+        class="btn btn-success btn-hero"
+        hidden
+      >
+        <span class="btn-icon" aria-hidden="true">⭐</span>
+        <span class="btn-label">I Read It Out Loud!</span>
+      </button>
+
+      <div class="secondary-controls">
+        <button
+          id="help-btn"
+          type="button"
+          class="btn btn-amber"
+          aria-pressed="false"
+        >
+          <span id="help-btn-icon" class="btn-icon" aria-hidden="true">🔊</span>
+          <span id="help-btn-label" class="btn-label">Help Me</span>
+        </button>
+
+        <button
+          id="next-btn"
+          type="button"
+          class="btn btn-purple"
+        >
+          <span class="btn-icon" aria-hidden="true">🎲</span>
+          <span class="btn-label">New Sentence</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Parent Tips Native Dialog -->
+  <dialog id="tips-dialog" class="tips-dialog" aria-labelledby="tips-dialog-title">
+    <div class="tips-dialog-inner">
+      <div class="tips-dialog-header">
+        <h2 id="tips-dialog-title">Tips for Grown-Ups</h2>
+        <button id="tips-close-btn" type="button" class="dialog-close-btn" aria-label="Close tips">
+          ✕
+        </button>
+      </div>
+      <ul class="tips-list">
+        <li>
+          <strong>Tap any word:</strong> If Alfie gets stuck, tap that word to hear it spoken slowly and clearly.
+        </li>
+        <li>
+          <strong>Help Me:</strong> Reads the whole sentence slowly while highlighting each word in order.
+        </li>
+        <li>
+          <strong>Best mobile browsers:</strong> Use <strong>Safari on iPhone/iPad</strong> or <strong>Chrome on Android</strong> over an <code>https://</code> link for microphone access.
+        </li>
+        <li>
+          <strong>Family-name friendly:</strong> Speech matching automatically accepts close pronunciations for Alfie, Alfred, Kelsea, Alex, Oliver, Phil, and Darlene.
+        </li>
+      </ul>
+      <div class="tips-dialog-footer">
+        <button id="tips-ok-btn" type="button" class="btn btn-primary btn-compact">
+          Got It!
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="sentences.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
